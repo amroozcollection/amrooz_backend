@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { MailerService } from '@nestjs-modules/mailer';
+import { MailerService } from './mailer.service';
 
 interface OrderConfirmationParams {
   to: string;
@@ -30,7 +30,7 @@ export class MailService {
       await this.mailerService.sendMail({
         to: params.to,
         subject: `Order Confirmed – #${params.orderNumber} | Amrooz Collection`,
-        template: './order-confirmation',
+        template: 'order-confirmation',
         context: {
           customerEmail: params.to,
           orderNumber: params.orderNumber,
@@ -58,7 +58,7 @@ export class MailService {
       await this.mailerService.sendMail({
         to,
         subject: 'Reset Your Password | Amrooz Collection',
-        template: './password-reset',
+        template: 'password-reset',
         context: {
           firstName,
           resetLink: `https://amroozcollection.com/account/reset-password?token=${token}`,
